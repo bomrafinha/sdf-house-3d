@@ -11,7 +11,11 @@ vec2 mapFridge(vec3 p) {
 
 vec3 shadeFridge(float matId, vec3 p, vec3 n) {
     if (u_useTex_fridge == 1) {
-        return triplanarSample(u_tex_fridge, p, n, 1.0);
+        vec2 uv = vec2((p.x + 0.35) / 0.70, (p.y + 0.9) / 1.8);
+        if (abs(n.z) > 0.7) {
+            return texture(u_tex_fridge, clamp(uv, 0.0, 1.0)).rgb;
+        }
+        return vec3(0.93, 0.93, 0.91);
     }
     return vec3(0.95, 0.96, 0.97);
 }

@@ -25,7 +25,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sdf-house-3d-linux
-          path: build/sdf-house-3d
+          path: |
+            build/sdf-house-3d
+            build/shaders/**
+            build/resources/**
 
   build-windows:
     runs-on: windows-latest
@@ -39,6 +42,7 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           msystem: MINGW64
+          update: true
           install: >-
             mingw-w64-x86_64-gcc
             mingw-w64-x86_64-make
@@ -47,10 +51,20 @@ jobs:
             mingw-w64-x86_64-glm
 
       - name: Build (MinGW Make)
-        run: mingw32-make
+        run: |
+          mingw32-make LDFLAGS="-lglfw3 -lglew32 -lopengl32 -lgdi32 -luser32 -lkernel32 -lshell32 -static-libgcc -static-libstdc++"
+
+      - name: Bundle runtime DLLs
+        run: |
+          cp -n /mingw64/bin/glfw3.dll build/ 2>/dev/null || true
+          cp -n /mingw64/bin/glew32.dll build/ 2>/dev/null || true
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
           name: sdf-house-3d-windows
-          path: build/sdf-house-3d.exe
+          path: |
+            build/sdf-house-3d.exe
+            build/*.dll
+            build/shaders/**
+            build/resources/**

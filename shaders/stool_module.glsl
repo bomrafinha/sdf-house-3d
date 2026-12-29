@@ -13,7 +13,11 @@ vec2 mapStool(vec3 p) {
 
 vec3 shadeStool(float matId, vec3 p, vec3 n) {
     if (u_useTex_stool == 1) {
-        return triplanarSample(u_tex_stool, p, n, max(0.001, u_scale_stool));
+        if (n.y > 0.7) {
+            vec2 uv = (p.xz / 0.5) + 0.5;
+            return texture(u_tex_stool, clamp(uv, 0.0, 1.0)).rgb;
+        }
+        return triplanarSample(u_tex_stool, p, n, max(0.001, u_scale_stool * 2.0));
     }
     return vec3(0.7, 0.5, 0.3);
 }
