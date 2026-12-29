@@ -12,6 +12,7 @@ Texture::Texture(const std::string& path, bool flip) {
         return;
     }
 
+    glActiveTexture(GL_TEXTURE0);
     glGenTextures(1, &ID);
     glBindTexture(GL_TEXTURE_2D, ID);
 

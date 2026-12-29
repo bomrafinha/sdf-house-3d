@@ -259,48 +259,57 @@ void errorCallback(int error, const char* description) {
 }
 
 void loadAllTextures(GLuint program, int startUnit = 2) {
-    int unit = startUnit;
+    struct TexEntry {
+        std::string key;
+        std::string relPath;
+        std::string uniformTex;
+        std::string uniformUse;
+        std::string uniformScale;
+        float scaleValue;
+        bool flip;
+    };
 
-    auto addTex = [&](const std::string& key,
-                      const std::string& relPath,
-                      const std::string& uniformTex,
-                      const std::string& uniformUse,
-                      const std::string& uniformScale = "",
-                      float scaleValue = 1.0f,
-                      bool flip = false) {
-        auto tex = std::make_unique<Texture>(resolveAssetPath(relPath), flip);
-        bool valid = tex->isValid();
+    const std::vector<TexEntry> entries = {
+        {"stool",    "resources/textures/stool.jpeg",   "u_tex_stool",    "u_useTex_stool",    "u_scale_stool", 1.0f, false},
+        {"box",      "resources/textures/box.png",      "u_tex_box",      "u_useTex_box",      "u_scale_box",   1.0f, false},
+        {"fridge",   "resources/textures/fridge.jpg",   "u_tex_fridge",   "u_useTex_fridge",   "",              1.0f, false},
+        {"stove",    "resources/textures/stove.jpg",    "u_tex_stove",    "u_useTex_stove",    "",              1.0f, false},
+        {"sink",     "resources/textures/sink.jpg",     "u_tex_sink",     "u_useTex_sink",     "",              1.0f, false},
+        {"cabinet",  "resources/textures/cabinet.jpg",  "u_tex_cabinet",  "u_useTex_cabinet",  "",              1.0f, false},
+        {"vanity",   "resources/textures/vanity.jpg",   "u_tex_vanity",   "u_useTex_vanity",   "",              1.0f, false},
+        {"bed",      "resources/textures/bed.jpg",      "u_tex_bed",      "u_useTex_bed",      "",              1.0f, false},
+        {"wardrobe", "resources/textures/wardrobe.jpg", "u_tex_wardrobe", "u_useTex_wardrobe", "",              1.0f, false},
+        {"gas",      "resources/textures/gas.jpg",      "u_tex_gas",      "u_useTex_gas",      "",              1.0f, false},
+    };
+
+    // Load all textures first on unit 0 so creating one texture never overwrites another unit.
+    for (const auto& e : entries) {
+        g_textures[e.key] = std::make_unique<Texture>(resolveAssetPath(e.relPath), e.flip);
+    }
+
+    int unit = startUnit;
+    for (const auto& e : entries) {
+        const auto& tex = g_textures[e.key];
+        bool valid = tex && tex->isValid();
         if (valid) {
             tex->bind(static_cast<unsigned int>(unit));
-            GLint loc = glGetUniformLocation(program, uniformTex.c_str());
+            GLint loc = glGetUniformLocation(program, e.uniformTex.c_str());
             if (loc >= 0) {
                 glUniform1i(loc, unit);
             }
             unit++;
         }
-        GLint useLoc = glGetUniformLocation(program, uniformUse.c_str());
+        GLint useLoc = glGetUniformLocation(program, e.uniformUse.c_str());
         if (useLoc >= 0) {
             glUniform1i(useLoc, valid ? 1 : 0);
         }
-        if (!uniformScale.empty()) {
-            GLint scaleLoc = glGetUniformLocation(program, uniformScale.c_str());
+        if (!e.uniformScale.empty()) {
+            GLint scaleLoc = glGetUniformLocation(program, e.uniformScale.c_str());
             if (scaleLoc >= 0) {
-                glUniform1f(scaleLoc, scaleValue);
+                glUniform1f(scaleLoc, e.scaleValue);
             }
         }
-        g_textures[key] = std::move(tex);
-    };
-
-    addTex("stool", "resources/textures/stool.jpeg", "u_tex_stool", "u_useTex_stool", "u_scale_stool", 1.0f);
-    addTex("box", "resources/textures/box.png", "u_tex_box", "u_useTex_box", "u_scale_box", 1.0f);
-    addTex("fridge", "resources/textures/fridge.jpg", "u_tex_fridge", "u_useTex_fridge");
-    addTex("stove", "resources/textures/stove.jpg", "u_tex_stove", "u_useTex_stove");
-    addTex("sink", "resources/textures/sink.jpg", "u_tex_sink", "u_useTex_sink");
-    addTex("cabinet", "resources/textures/cabinet.jpg", "u_tex_cabinet", "u_useTex_cabinet");
-    addTex("vanity", "resources/textures/vanity.jpg", "u_tex_vanity", "u_useTex_vanity");
-    addTex("bed", "resources/textures/bed.jpg", "u_tex_bed", "u_useTex_bed");
-    addTex("wardrobe", "resources/textures/wardrobe.jpg", "u_tex_wardrobe", "u_useTex_wardrobe");
-    addTex("gas", "resources/textures/gas.jpg", "u_tex_gas", "u_useTex_gas");
+    }
 }
 
 }  // namespace

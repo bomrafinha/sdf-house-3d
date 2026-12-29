@@ -182,171 +182,172 @@ void main() {
         vec3 p = ro + rd * t;
         vec3 n = calcNormal(p);
 
-        bool handled = false;
+        float bestDist = 1e9;
         vec3 baseColor = vec3(0.8);
         vec3 n_shaded = n;
 
         #ifdef HAS_SCENE_HOUSE
         {
-            vec2 mh = mapHouse(p);
-            float dWalls = mh.x;
-            float matId = mh.y;
-            if (dWalls < 0.02) {
+            float dHouse = abs(sceneSDF_house(p));
+            if (dHouse < bestDist) {
+                bestDist = dHouse;
                 n_shaded = getHouseDetailNormal(p, n);
-                baseColor = shadeHouse(matId, p, n_shaded);
-                handled = true;
+                if (houseIsFloor(p)) {
+                    baseColor = shadeHouse(0.0, p, n_shaded);
+                } else if (abs(p.y - FLOOR_Y) < 0.05 && n.y > 0.9) {
+                    baseColor = vec3(0.45, 0.35, 0.22);
+                } else {
+                    vec2 mh = mapHouse(p);
+                    baseColor = shadeHouse(mh.y, p, n_shaded);
+                }
             }
         }
         #endif
 
-        #ifdef HAS_SCENE_HOUSE
-        if (!handled) {
-            if (houseIsFloor(p)) {
-                n_shaded = getHouseDetailNormal(p, n);
-                baseColor = shadeHouse(0.0, p, n_shaded);
-                handled = true;
+        #ifdef HAS_FRIDGE
+        {
+            vec3 pos = vec3(RIGHT_IN_X - 0.6, 0.9, H2_Z - 0.5);
+            vec2 mf = mapFridge(p - pos);
+            float d = abs(mf.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getFridgeDetailNormal(p - pos, n);
+                baseColor = shadeFridge(mf.y, p - pos, n_shaded);
             }
         }
         #endif
 
-        if (!handled) {
-            #ifdef HAS_FRIDGE
-            if (!handled) {
-                vec3 pos = vec3(RIGHT_IN_X - 0.6, 0.9, H2_Z - 0.5);
-                vec2 mf = mapFridge(p - pos);
-                if (abs(mf.x) < 0.02) {
-                    n_shaded = getFridgeDetailNormal(p - pos, n);
-                    baseColor = shadeFridge(mf.y, p - pos, n_shaded);
-                    handled = true;
-                }
+        #ifdef HAS_STOVE
+        {
+            vec3 pos = vec3(RIGHT_IN_X - 0.50, 0.15, H2_Z - 1.75);
+            float stoveAngle = radians(90.0);
+            float cs = cos(stoveAngle);
+            float sn = sin(stoveAngle);
+
+            vec3 rel = p - pos;
+            vec3 relRot = vec3(cs * rel.x - sn * rel.z, rel.y, sn * rel.x + cs * rel.z);
+            vec3 nLocal = vec3(cs * n.x - sn * n.z, n.y, sn * n.x + cs * n.z);
+
+            vec2 ms = mapStove(relRot);
+            float d = abs(ms.x);
+            if (d < bestDist) {
+                bestDist = d;
+                vec3 nLocalShaded = getStoveDetailNormal(relRot, nLocal);
+                n_shaded = normalize(vec3(
+                    cs * nLocalShaded.x + sn * nLocalShaded.z,
+                    nLocalShaded.y,
+                    -sn * nLocalShaded.x + cs * nLocalShaded.z
+                ));
+                baseColor = shadeStove(ms.y, relRot, nLocalShaded);
             }
-            #endif
-
-            #ifdef HAS_STOVE
-            if (!handled) {
-                vec3 pos = vec3(RIGHT_IN_X - 0.50, 0.15, H2_Z - 1.75);
-                float stoveAngle = radians(90.0);
-                float cs = cos(stoveAngle);
-                float sn = sin(stoveAngle);
-
-                vec3 rel = p - pos;
-                vec3 relRot = vec3(cs * rel.x - sn * rel.z, rel.y, sn * rel.x + cs * rel.z);
-
-                vec3 nLocal = vec3(cs * n.x - sn * n.z, n.y, sn * n.x + cs * n.z);
-
-                vec2 ms = mapStove(relRot);
-                if (abs(ms.x) < 0.02) {
-                    vec3 nLocalShaded = getStoveDetailNormal(relRot, nLocal);
-                    n_shaded = normalize(vec3(
-                        cs * nLocalShaded.x + sn * nLocalShaded.z,
-                        nLocalShaded.y,
-                        -sn * nLocalShaded.x + cs * nLocalShaded.z
-                    ));
-                    baseColor = shadeStove(ms.y, relRot, nLocalShaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-            #ifdef HAS_SINK
-            if (!handled) {
-                vec3 pos = vec3(RIGHT_IN_X - 1.7, 0.15, H2_Z - 0.5);
-                vec2 mk = mapSink(p - pos);
-                if (abs(mk.x) < 0.02) {
-                    n_shaded = getSinkDetailNormal(p - pos, n);
-                    baseColor = shadeSink(mk.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-            #ifdef HAS_CABINET
-            if (!handled) {
-                vec3 pos = vec3(RIGHT_IN_X - 1.7, 1.7, H2_Z - 0.2);
-                vec2 mc = mapCabinet(p - pos);
-                if (abs(mc.x) < 0.02) {
-                    n_shaded = getCabinetDetailNormal(p - pos, n);
-                    baseColor = shadeCabinet(mc.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-            #ifdef HAS_VANITY
-            if (!handled) {
-                vec3 pos = vec3((V1_X + V2_X) - 0.55, 0.25, H1_Z + 1.85);
-                vec2 mv = mapVanity(p - pos);
-                if (abs(mv.x) < 0.02) {
-                    n_shaded = getVanityDetailNormal(p - pos, n);
-                    baseColor = shadeVanity(mv.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-            #ifdef HAS_BED
-            if (!handled) {
-                vec3 pos = vec3(LEFT_IN_X + 1.2, 0.25, BOTTOM_IN_Z + 1.0);
-                vec2 mb = mapBed(p - pos);
-                if (abs(mb.x) < 0.02) {
-                    n_shaded = getBedDetailNormal(p - pos, n);
-                    baseColor = shadeBed(mb.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-
-            #ifdef HAS_WARDROBE
-            if (!handled) {
-                vec3 pos = vec3(LEFT_IN_X + 1.0, 1.0, H1_Z - 0.25);
-                vec2 mw = mapWardrobe(p - pos);
-                if (abs(mw.x) < 0.02) {
-                    n_shaded = getWardrobeDetailNormal(p - pos, n);
-                    baseColor = shadeWardrobe(mw.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-            #ifdef HAS_GAS
-            if (!handled) {
-                vec3 pos = vec3(RIGHT_IN_X - 0.2, 0.4, H2_Z - 2.5);
-                vec2 mg = mapGasCylinder(p - pos);
-                if (abs(mg.x) < 0.02) {
-                    n_shaded = getGasDetailNormal(p - pos, n);
-                    baseColor = shadeGasCylinder(mg.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-            #ifdef HAS_STOOL
-            if (!handled) {
-                vec3 pos = vec3(RIGHT_IN_X - 1.7, 0.225, H2_Z + 1.2);
-                vec2 ms = mapStool(p - pos);
-                if (abs(ms.x) < 0.02) {
-                    n_shaded = getStoolDetailNormal(p - pos, n);
-                    baseColor = shadeStool(ms.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
-
-            #ifdef HAS_BOX
-            if (!handled) {
-                vec3 pos = vec3(RIGHT_IN_X - 1.4, 0.35, H2_Z + 2.35);
-                vec2 mb = mapBox(p - pos);
-                if (abs(mb.x) < 0.02) {
-                    n_shaded = getBoxDetailNormal(p - pos, n);
-                    baseColor = shadeBox(mb.y, p - pos, n_shaded);
-                    handled = true;
-                }
-            }
-            #endif
         }
+        #endif
 
-        if (!handled) {
+        #ifdef HAS_SINK
+        {
+            vec3 pos = vec3(RIGHT_IN_X - 1.7, 0.15, H2_Z - 0.5);
+            vec2 mk = mapSink(p - pos);
+            float d = abs(mk.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getSinkDetailNormal(p - pos, n);
+                baseColor = shadeSink(mk.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        #ifdef HAS_CABINET
+        {
+            vec3 pos = vec3(RIGHT_IN_X - 1.7, 1.7, H2_Z - 0.2);
+            vec2 mc = mapCabinet(p - pos);
+            float d = abs(mc.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getCabinetDetailNormal(p - pos, n);
+                baseColor = shadeCabinet(mc.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        #ifdef HAS_VANITY
+        {
+            vec3 pos = vec3((V1_X + V2_X) - 0.55, 0.25, H1_Z + 1.85);
+            vec2 mv = mapVanity(p - pos);
+            float d = abs(mv.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getVanityDetailNormal(p - pos, n);
+                baseColor = shadeVanity(mv.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        #ifdef HAS_BED
+        {
+            vec3 pos = vec3(LEFT_IN_X + 1.2, 0.25, BOTTOM_IN_Z + 1.0);
+            vec2 mb = mapBed(p - pos);
+            float d = abs(mb.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getBedDetailNormal(p - pos, n);
+                baseColor = shadeBed(mb.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        #ifdef HAS_WARDROBE
+        {
+            vec3 pos = vec3(LEFT_IN_X + 1.0, 1.0, H1_Z - 0.25);
+            vec2 mw = mapWardrobe(p - pos);
+            float d = abs(mw.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getWardrobeDetailNormal(p - pos, n);
+                baseColor = shadeWardrobe(mw.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        #ifdef HAS_GAS
+        {
+            vec3 pos = vec3(RIGHT_IN_X - 0.2, 0.4, H2_Z - 2.5);
+            vec2 mg = mapGasCylinder(p - pos);
+            float d = abs(mg.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getGasDetailNormal(p - pos, n);
+                baseColor = shadeGasCylinder(mg.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        #ifdef HAS_STOOL
+        {
+            vec3 pos = vec3(RIGHT_IN_X - 1.7, 0.225, H2_Z + 1.2);
+            vec2 ms = mapStool(p - pos);
+            float d = abs(ms.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getStoolDetailNormal(p - pos, n);
+                baseColor = shadeStool(ms.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        #ifdef HAS_BOX
+        {
+            vec3 pos = vec3(RIGHT_IN_X - 1.4, 0.35, H2_Z + 2.35);
+            vec2 mb = mapBox(p - pos);
+            float d = abs(mb.x);
+            if (d < bestDist) {
+                bestDist = d;
+                n_shaded = getBoxDetailNormal(p - pos, n);
+                baseColor = shadeBox(mb.y, p - pos, n_shaded);
+            }
+        }
+        #endif
+
+        if (bestDist > 0.05) {
             if (abs(p.y) < 0.15 || dot(n, vec3(0,1,0))>0.95) baseColor = vec3(0.45,0.35,0.22);
             else baseColor = vec3(0.8);
         }
