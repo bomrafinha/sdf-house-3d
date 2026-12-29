@@ -48,7 +48,7 @@
 ---
 
 <p align="center">
-  <img src="documentation/images/overview-front.png" alt="Vista general de SDF House 3D" width="760" />
+  <img src="documentation/images/demo.gif" alt="Demostración en tiempo real de SDF House 3D" width="760" />
 </p>
 
 ## 📌 Tabla de Contenidos

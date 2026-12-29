@@ -30,6 +30,7 @@ obj/
 *.layout
 
 # Local AI / runtime caches and secrets
+password
 .env
 .env.*
 *.local.*
