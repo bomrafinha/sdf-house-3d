@@ -58,6 +58,7 @@ jobs:
         run: |
           cp -n /ucrt64/bin/glfw3.dll build/ 2>/dev/null || true
           cp -n /ucrt64/bin/glew32.dll build/ 2>/dev/null || true
+          cp -n /ucrt64/bin/libwinpthread-1.dll build/ 2>/dev/null || true
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
