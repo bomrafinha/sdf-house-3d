@@ -4,10 +4,10 @@ Detailed installation, build, and IDE setup instructions for **Linux** and **Win
 
 ## Prerequisites
 
-- **C++17 compiler:** `g++` (GCC 9+) or MSVC (Visual Studio 2019+)
+- **C++17 compiler:** `g++` (GCC 9+)
 - **OpenGL 3.3+ compatible GPU/driver**
 - **Libraries:** GLFW 3, GLEW, GLM
-- **Build tool:** `make` / `mingw32-make` or `cmake` (3.16+)
+- **Build tool:** `make` (Linux) or `mingw32-make` (Windows MSYS2 / MinGW64)
 
 ---
 
@@ -17,10 +17,10 @@ Detailed installation, build, and IDE setup instructions for **Linux** and **Win
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential cmake pkg-config libglfw3-dev libglew-dev libglm-dev
+sudo apt-get install -y build-essential pkg-config libglfw3-dev libglew-dev libglm-dev
 ```
 
-### 2. Build and run with Make
+### 2. Build and run
 
 ```bash
 make
@@ -33,14 +33,6 @@ For a debug build:
 make debug
 ```
 
-### 3. Build and run with CMake
-
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/sdf-house-3d
-```
-
 ---
 
 ## Windows (MSYS2 / MinGW64 — Recommended)
@@ -50,18 +42,10 @@ cmake --build build
 Open the **MSYS2 MINGW64** shell and run:
 
 ```bash
-pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-glfw mingw-w64-x86_64-glew mingw-w64-x86_64-glm
+pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-glfw mingw-w64-x86_64-glew mingw-w64-x86_64-glm
 ```
 
-### 2. Build and run with CMake
-
-```bash
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/sdf-house-3d.exe
-```
-
-### 3. Build with MinGW Make
+### 2. Build and run
 
 ```cmd
 mingw32-make
@@ -72,13 +56,12 @@ mingw32-make
 
 ## VS Code & Antigravity
 
-Open [`sdf-house-3d.code-workspace`](../../sdf-house-3d.code-workspace) directly in **VS Code** or **Google Antigravity**.
+Open the repository folder directly in **VS Code** or **Google Antigravity**.
 
 Preconfigured tasks (`.vscode/tasks.json`):
 
 - **Build (Make - Release)** *(default build task)*
 - **Build (Make - Debug)**
-- **Build (CMake Configure + Build)**
 - **Run SDF House 3D**
 - **Clean Build**
 

@@ -21,7 +21,6 @@ Mirror of [`AGENTS.md`](../AGENTS.md) for VS Code / GitHub Copilot.
 
 - **Linux:** `make` | `make debug` | `make clean`
 - **Windows (MinGW):** `mingw32-make` | `mingw32-make debug` | `mingw32-make clean`
-- **CMake (all platforms):** `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`
 
 ## Boundaries
 

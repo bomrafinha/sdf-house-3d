@@ -4,10 +4,10 @@ Instruções detalhadas de instalação, compilação e uso no **Linux** e **Win
 
 ## Pré-requisitos
 
-- **Compilador C++17:** `g++` (GCC 9+) ou MSVC (Visual Studio 2019+)
+- **Compilador C++17:** `g++` (GCC 9+)
 - **GPU/driver compatível com OpenGL 3.3+**
 - **Bibliotecas:** GLFW 3, GLEW, GLM
-- **Ferramenta de build:** `make` / `mingw32-make` ou `cmake` (3.16+)
+- **Ferramenta de build:** `make` (Linux) ou `mingw32-make` (Windows MSYS2 / MinGW64)
 
 ---
 
@@ -17,10 +17,10 @@ Instruções detalhadas de instalação, compilação e uso no **Linux** e **Win
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y build-essential cmake pkg-config libglfw3-dev libglew-dev libglm-dev
+sudo apt-get install -y build-essential pkg-config libglfw3-dev libglew-dev libglm-dev
 ```
 
-### 2. Compilar e executar com Make
+### 2. Compilar e executar
 
 ```bash
 make
@@ -33,14 +33,6 @@ Para build de debug:
 make debug
 ```
 
-### 3. Compilar e executar com CMake
-
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/sdf-house-3d
-```
-
 ---
 
 ## Windows (MSYS2 / MinGW64 — Recomendado)
@@ -50,18 +42,10 @@ cmake --build build
 Abra o terminal **MSYS2 MINGW64** e execute:
 
 ```bash
-pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja mingw-w64-x86_64-glfw mingw-w64-x86_64-glew mingw-w64-x86_64-glm
+pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-glfw mingw-w64-x86_64-glew mingw-w64-x86_64-glm
 ```
 
-### 2. Compilar e executar com CMake
-
-```bash
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/sdf-house-3d.exe
-```
-
-### 3. Compilar com MinGW Make
+### 2. Compilar e executar
 
 ```cmd
 mingw32-make
@@ -72,13 +56,12 @@ mingw32-make
 
 ## VS Code e Antigravity
 
-Abra [`sdf-house-3d.code-workspace`](../../sdf-house-3d.code-workspace) diretamente no **VS Code** ou no **Google Antigravity**.
+Abra a pasta do repositório diretamente no **VS Code** ou no **Google Antigravity**.
 
 Tarefas pré-configuradas (`.vscode/tasks.json`):
 
 - **Build (Make - Release)** *(tarefa de build padrão)*
 - **Build (Make - Debug)**
-- **Build (CMake Configure + Build)**
 - **Run SDF House 3D**
 - **Clean Build**
 

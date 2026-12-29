@@ -32,7 +32,6 @@
   <img src="https://img.shields.io/badge/C++-%2300599C?style=plastic&logo=cplusplus&logoColor=white" alt="C++" />
   <img src="https://img.shields.io/badge/OpenGL-3.3%20Core-5586A4?style=plastic&logo=opengl&logoColor=white" alt="OpenGL 3.3 Core" />
   <img src="https://img.shields.io/badge/GLSL-330%20core-5586A4?style=plastic" alt="GLSL 330 core" />
-  <img src="https://img.shields.io/badge/CMake-064F8C?style=plastic&logo=cmake&logoColor=white" alt="CMake" />
   <img src="https://img.shields.io/badge/Windows-0078D6?style=plastic" alt="Windows" />
   <img src="https://img.shields.io/badge/Linux-FCC624?style=plastic&logo=linux&logoColor=black" alt="Linux" />
 </p>
@@ -82,15 +81,15 @@ The CPU only submits a fullscreen quad; every wall, opening, piece of furniture,
 - **10 Furnished Objects:** Fridge, 4-burner stove, sink, wall cabinet, bathroom vanity, bed, wardrobe, gas cylinder, stool, and box.
 - **Procedural & Triplanar Materials:** Brick masonry walls, porcelain floor tiles, bump-mapped normals, and seam-free triplanar image textures.
 - **Dual Camera Modes:** Smooth **Orbit** (default) and **Free-fly** navigation with mouse, keyboard, and scroll wheel.
-- **Cross-Platform Build:** Works on **Linux** and **Windows** via `Makefile`, `CMakeLists.txt`, VS Code, and Google Antigravity.
+- **Cross-Platform Build:** Works on **Linux** and **Windows** via `Makefile`, VS Code, and Google Antigravity.
 
 ---
 
 ## 🎬 Demo & Screenshots
 
-| Top View | Front Isometric View | Back Isometric View |
-| :---: | :---: | :---: |
-| <img src="documentation/images/overview-top.png" alt="Top view" width="260" /> | <img src="documentation/images/overview-front.png" alt="Front view" width="260" /> | <img src="documentation/images/overview-back.png" alt="Back view" width="260" /> |
+| Front Isometric View | Back Isometric View |
+| :---: | :---: |
+| <img src="documentation/images/overview-front.png" alt="Front view" width="360" /> | <img src="documentation/images/overview-back.png" alt="Back view" width="360" /> |
 
 ---
 
@@ -113,9 +112,9 @@ For full technical details, see [documentation/en/architecture.md](documentation
 
 ### Prerequisites
 
-- C++17 compiler (`g++` or MSVC)
+- C++17 compiler (`g++`)
 - OpenGL 3.3+ drivers, **GLFW 3**, **GLEW**, **GLM**
-- `make` / `mingw32-make` or `cmake` (3.16+)
+- `make` (Linux) or `mingw32-make` (Windows MSYS2 / MinGW64)
 
 ### Installation & Run
 
@@ -124,19 +123,18 @@ For full technical details, see [documentation/en/architecture.md](documentation
 git clone https://github.com/bomrafinha/sdf-house-3d.git
 cd sdf-house-3d
 
-# 2. Build (Linux / Make)
+# 2. Build (Linux)
 make
 
 # 3. Run
 ./build/sdf-house-3d
 ```
 
-On **Windows (MSYS2 / MinGW64)** or with **CMake**:
+On **Windows (MSYS2 / MinGW64)**:
 
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/sdf-house-3d.exe   # or ./build/sdf-house-3d on Linux
+```cmd
+mingw32-make
+.\build\sdf-house-3d.exe
 ```
 
 > [!TIP]
@@ -177,9 +175,7 @@ sdf-house-3d/
 ├── .agents/                     # Antigravity rules and shared skills pointer
 ├── AGENTS.md                    # Universal AI agent instructions
 ├── GEMINI.md                    # Antigravity bridge
-├── CMakeLists.txt               # Cross-platform CMake build
 ├── Makefile                     # Linux / MinGW Make build
-├── sdf-house-3d.code-workspace  # Portable VS Code / Antigravity workspace
 ├── LICENSE                      # MIT License
 ├── README.md                    # English documentation (primary)
 ├── README.pt-BR.md              # Portuguese documentation
@@ -193,7 +189,6 @@ sdf-house-3d/
 - [`documentation/en/setup_guide.md`](documentation/en/setup_guide.md) — Detailed installation and build guide (Linux, Windows, VS Code, Antigravity).
 - [`documentation/en/architecture.md`](documentation/en/architecture.md) — Modular SDF raymarching architecture and object reference.
 - [`documentation/academic/sdf-house-3d-specification.pdf`](documentation/academic/sdf-house-3d-specification.pdf) — *(Original specification — Portuguese)*.
-- [`documentation/ARQUIVOS_DE_APOIO_IA.md`](documentation/ARQUIVOS_DE_APOIO_IA.md) — AI support files inventory *(Portuguese)*.
 
 ---
 

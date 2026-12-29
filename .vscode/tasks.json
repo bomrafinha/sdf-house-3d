@@ -25,13 +25,6 @@
       "problemMatcher": ["$gcc"]
     },
     {
-      "label": "Build (CMake Configure + Build)",
-      "type": "shell",
-      "command": "cmake -S . -B build && cmake --build build",
-      "group": "build",
-      "problemMatcher": ["$gcc"]
-    },
-    {
       "label": "Run SDF House 3D",
       "type": "shell",
       "command": "./build/sdf-house-3d",

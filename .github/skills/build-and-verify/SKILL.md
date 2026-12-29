@@ -1,7 +1,7 @@
 ---
 name: build-and-verify
 description: Compile SDF House 3D and verify shaders, textures, and documentation links on Linux or Windows.
-argument-hint: "[release|debug|cmake]"
+argument-hint: "[release|debug]"
 user-invocable: true
 ---
 
@@ -9,14 +9,13 @@ user-invocable: true
 
 ## When to Use
 
-Use after editing C++ sources (`src/`), GLSL shaders (`shaders/`), build files (`Makefile`, `CMakeLists.txt`), or textures (`resources/textures/`).
+Use after editing C++ sources (`src/`), GLSL shaders (`shaders/`), `Makefile`, or textures (`resources/textures/`).
 
 ## Procedure
 
 1. **Build the project:**
    - Linux (`Make`): `make` (or `make debug` for Debug symbols).
    - Windows (`MinGW`): `mingw32-make` (or `mingw32-make debug`).
-   - Cross-platform (`CMake`): `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`.
 2. **Verify assets next to binary:**
    - Confirm `build/shaders/scene_main.glsl` and `build/resources/textures/` exist.
 3. **Verify shader module integrity:**

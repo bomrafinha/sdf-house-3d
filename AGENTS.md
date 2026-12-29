@@ -7,8 +7,8 @@ Universal instructions for AI coding agents working in **SDF House 3D** (Antigra
 ## Project Overview
 
 - **What it is:** Cross-platform C++17 / OpenGL 3.3 Core Profile application that renders a 3D house with 10 furnished objects using **modular GLSL raymarching with Signed Distance Fields (SDF)** on a fullscreen quad.
-- **Stack:** C++17, OpenGL 3.3 Core, GLFW 3, GLEW, GLM, `stb_image`, GLSL 330 core, Make / CMake.
-- **Platforms:** Linux and Windows (MinGW / MSYS2 / MSVC).
+- **Stack:** C++17, OpenGL 3.3 Core, GLFW 3, GLEW, GLM, `stb_image`, GLSL 330 core, Make.
+- **Platforms:** Linux and Windows (MinGW / MSYS2).
 - **Versioning policy:** `anosDoProjeto.mêsDoRelease.númeroDoRelease` (e.g., `1.12.1` / tag `v1.12.1`).
 - **Commit convention:**
   - Issue fixes: `Fixed #<issueNumber> - yyyymmdd_hhmm`
@@ -20,13 +20,12 @@ Universal instructions for AI coding agents working in **SDF House 3D** (Antigra
 - **GLSL module order matters:** `ShaderProgram` strips `#version` directives and BOM from every module, prepends `#version 330 core`, and concatenates `modulePaths` + `shaders/scene_main.glsl`. Every new SDF object module must be added to `modulePaths` in `src/main.cpp` and wired into `shaders/scene_main.glsl`.
 - **OpenGL resource lifecycle:** destroy `g_textures`, shader programs, VBO/IBO/VAO, and `GLFWwindow` **before** calling `glfwTerminate()`.
 - **Do not include `.cpp` files** from other `.cpp` files.
-- **Never commit build artifacts or local metadata:** `build/`, `bin/`, `obj/`, `*.exe`, `*.zip`, `*.cbp`, `*.depend`, `*.layout`, `documentation/PENDENCIAS_DOCUMENTACAO.md`.
+- **Never commit build artifacts or local metadata:** `build/`, `bin/`, `obj/`, `*.exe`, `*.zip`, `*.cbp`, `*.depend`, `*.layout`, `password`, `documentation/PENDENCIAS_DOCUMENTACAO.md`.
 
 ## Build & Verification Commands
 
 - **Linux (Make):** `make` (Release), `make debug` (Debug), `make clean`
 - **Windows (MinGW):** `mingw32-make` (Release), `mingw32-make debug` (Debug), `mingw32-make clean`
-- **Cross-platform (CMake):** `cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build`
 - **Run:** `./build/sdf-house-3d` (Linux) or `.\build\sdf-house-3d.exe` (Windows)
 - **GitHub Actions CI:** `.github/workflows/build.yml` builds on `ubuntu-latest` and `windows-latest`.
 
@@ -53,11 +52,10 @@ Universal instructions for AI coding agents working in **SDF House 3D** (Antigra
 | `.agents/rules/opengl-glsl.md` | Antigravity mirror of scoped C++/GLSL rules |
 | `.github/skills/build-and-verify/SKILL.md` | Build and smoke-check workflow |
 | `.agents/skills.json` | Points Antigravity to `.github/skills` (no duplication) |
-| `documentation/ARQUIVOS_DE_APOIO_IA.md` | Inventory report of support files |
 
 ## Completion Checklist
 
-- Build succeeds cleanly without new warnings (`make` or `cmake --build build`).
+- Build succeeds cleanly without new warnings (`make`).
 - Shaders and textures are copied next to the executable in `build/`.
 - Any documentation changes keep EN / PT-BR / ES in sync with valid relative links.
 - No absolute paths, secrets, or generated binaries are staged for commit.

@@ -16,12 +16,10 @@ jobs:
       - name: Install OpenGL dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake pkg-config libglfw3-dev libglew-dev libglm-dev
+          sudo apt-get install -y build-essential pkg-config libglfw3-dev libglew-dev libglm-dev
 
-      - name: Configure and build (CMake)
-        run: |
-          cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-          cmake --build build --config Release
+      - name: Build (Make)
+        run: make
 
       - name: Upload Linux artifact
         uses: actions/upload-artifact@v4
@@ -43,16 +41,13 @@ jobs:
           msystem: MINGW64
           install: >-
             mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
+            mingw-w64-x86_64-make
             mingw-w64-x86_64-glfw
             mingw-w64-x86_64-glew
             mingw-w64-x86_64-glm
 
-      - name: Configure and build (CMake)
-        run: |
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-          cmake --build build
+      - name: Build (MinGW Make)
+        run: mingw32-make
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4

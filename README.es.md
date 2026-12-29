@@ -32,7 +32,6 @@
   <img src="https://img.shields.io/badge/C++-%2300599C?style=plastic&logo=cplusplus&logoColor=white" alt="C++" />
   <img src="https://img.shields.io/badge/OpenGL-3.3%20Core-5586A4?style=plastic&logo=opengl&logoColor=white" alt="OpenGL 3.3 Core" />
   <img src="https://img.shields.io/badge/GLSL-330%20core-5586A4?style=plastic" alt="GLSL 330 core" />
-  <img src="https://img.shields.io/badge/CMake-064F8C?style=plastic&logo=cmake&logoColor=white" alt="CMake" />
   <img src="https://img.shields.io/badge/Windows-0078D6?style=plastic" alt="Windows" />
   <img src="https://img.shields.io/badge/Linux-FCC624?style=plastic&logo=linux&logoColor=black" alt="Linux" />
 </p>
@@ -82,15 +81,15 @@ La CPU solo envía un quad de pantalla completa; cada pared, abertura, mueble, p
 - **10 Objetos Amueblados:** Refrigerador, estufa (4 hornallas), fregadero, alacena, mueble de baño, cama, armario, cilindro de gas, taburete y caja.
 - **Materiales Procedurales y Triplanares:** Paredes de ladrillo, suelo de porcelanato, normales con *bump mapping* y texturas sin distorsión UV.
 - **Dos Modos de Cámara:** Navegación fluida en modo **Órbita** (predeterminado) y **Libre** mediante ratón, teclado y rueda.
-- **Compilación Multiplataforma:** Funciona en **Linux** y **Windows** con `Makefile`, `CMakeLists.txt`, VS Code y Google Antigravity.
+- **Compilación Multiplataforma:** Funciona en **Linux** y **Windows** con `Makefile`, VS Code y Google Antigravity.
 
 ---
 
 ## 🎬 Demostración y Capturas
 
-| Vista Superior | Vista Frontal Isométrica | Vista Trasera Isométrica |
-| :---: | :---: | :---: |
-| <img src="documentation/images/overview-top.png" alt="Vista superior" width="260" /> | <img src="documentation/images/overview-front.png" alt="Vista frontal" width="260" /> | <img src="documentation/images/overview-back.png" alt="Vista trasera" width="260" /> |
+| Vista Frontal Isométrica | Vista Trasera Isométrica |
+| :---: | :---: |
+| <img src="documentation/images/overview-front.png" alt="Vista frontal" width="360" /> | <img src="documentation/images/overview-back.png" alt="Vista trasera" width="360" /> |
 
 ---
 
@@ -113,9 +112,9 @@ Para detalles técnicos completos, consulta [documentation/es/architecture.md](d
 
 ### Prerrequisitos
 
-- Compilador C++17 (`g++` o MSVC)
+- Compilador C++17 (`g++`)
 - Controladores OpenGL 3.3+, **GLFW 3**, **GLEW**, **GLM**
-- `make` / `mingw32-make` o `cmake` (3.16+)
+- `make` (Linux) o `mingw32-make` (Windows MSYS2 / MinGW64)
 
 ### Instalación y Ejecución
 
@@ -124,19 +123,18 @@ Para detalles técnicos completos, consulta [documentation/es/architecture.md](d
 git clone https://github.com/bomrafinha/sdf-house-3d.git
 cd sdf-house-3d
 
-# 2. Compila (Linux / Make)
+# 2. Compila (Linux)
 make
 
 # 3. Ejecuta
 ./build/sdf-house-3d
 ```
 
-En **Windows (MSYS2 / MinGW64)** o con **CMake**:
+En **Windows (MSYS2 / MinGW64)**:
 
-```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
-cmake --build build
-./build/sdf-house-3d.exe   # o ./build/sdf-house-3d en Linux
+```cmd
+mingw32-make
+.\build\sdf-house-3d.exe
 ```
 
 > [!TIP]
@@ -177,9 +175,7 @@ sdf-house-3d/
 ├── .agents/                     # Reglas Antigravity y referencia compartida de skills
 ├── AGENTS.md                    # Instrucciones universales para agentes de IA
 ├── GEMINI.md                    # Puente corto para Antigravity
-├── CMakeLists.txt               # Build multiplataforma con CMake
 ├── Makefile                     # Build Linux / MinGW Make
-├── sdf-house-3d.code-workspace  # Workspace portátil VS Code / Antigravity
 ├── LICENSE                      # Licencia MIT
 ├── README.md                    # Documentación en inglés (principal)
 ├── README.pt-BR.md              # Documentación en portugués
@@ -193,7 +189,6 @@ sdf-house-3d/
 - [`documentation/es/setup_guide.md`](documentation/es/setup_guide.md) — Guía detallada de instalación y compilación (Linux, Windows, VS Code y Antigravity).
 - [`documentation/es/architecture.md`](documentation/es/architecture.md) — Arquitectura de raymarching SDF modular y referencia de objetos.
 - [`documentation/academic/sdf-house-3d-specification.pdf`](documentation/academic/sdf-house-3d-specification.pdf) — *(Especificación original — Portugués)*.
-- [`documentation/ARQUIVOS_DE_APOIO_IA.md`](documentation/ARQUIVOS_DE_APOIO_IA.md) — Inventario de archivos de apoyo de IA *(Portugués)*.
 
 ---
 
