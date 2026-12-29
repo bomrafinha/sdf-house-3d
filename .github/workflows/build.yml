@@ -38,17 +38,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up MSYS2 MinGW64
+      - name: Set up MSYS2 UCRT64
         uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-make
-            mingw-w64-x86_64-glfw
-            mingw-w64-x86_64-glew
-            mingw-w64-x86_64-glm
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-make
+            mingw-w64-ucrt-x86_64-glfw
+            mingw-w64-ucrt-x86_64-glew
+            mingw-w64-ucrt-x86_64-glm
 
       - name: Build (MinGW Make)
         run: |
@@ -56,8 +56,8 @@ jobs:
 
       - name: Bundle runtime DLLs
         run: |
-          cp -n /mingw64/bin/glfw3.dll build/ 2>/dev/null || true
-          cp -n /mingw64/bin/glew32.dll build/ 2>/dev/null || true
+          cp -n /ucrt64/bin/glfw3.dll build/ 2>/dev/null || true
+          cp -n /ucrt64/bin/glew32.dll build/ 2>/dev/null || true
 
       - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
