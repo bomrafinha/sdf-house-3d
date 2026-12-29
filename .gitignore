@@ -1,41 +1,44 @@
-# Prerequisites
+# Build artifacts
+build/
+bin/
+obj/
 *.d
-
-# Compiled Object files
 *.slo
 *.lo
 *.o
 *.obj
-
-# Precompiled Headers
 *.gch
 *.pch
-
-# Linker files
 *.ilk
-
-# Debugger Files
 *.pdb
-
-# Compiled Dynamic libraries
 *.so
 *.dylib
 *.dll
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
 *.lai
 *.la
 *.a
 *.lib
-
-# Executables
 *.exe
 *.out
 *.app
-
-# debug information files
 *.dwo
+*.zip
+
+# Legacy IDE metadata
+*.cbp
+*.depend
+*.layout
+
+# Local AI / runtime caches and secrets
+.env
+.env.*
+*.local.*
+.github/modernize/.runtime/
+.vscode/*.log
+
+# Local documentation pending report (do not version)
+documentation/PENDENCIAS_DOCUMENTACAO.md
+
+# OS files
+.DS_Store
+Thumbs.db

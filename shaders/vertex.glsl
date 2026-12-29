@@ -1,16 +1,10 @@
-#version 330
+#version 330 core
 
-layout(location = 0) in vec4 position;
-layout(location = 1) in vec2 texCoord;
+layout(location = 0) in vec2 position;
 
 out vec2 v_TexCoord;
 
-void main()
-{
-
-   vec2 pos = position.xy * 2. - 1.;
-   vec4 pos4 = vec4(pos,vec2(1.0));
-
-   gl_Position = pos4;
-   v_TexCoord = texCoord;
-};
+void main() {
+    gl_Position = vec4(position, 0.0, 1.0);
+    v_TexCoord = position * 0.5 + 0.5;
+}

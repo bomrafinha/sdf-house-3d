@@ -236,8 +236,13 @@ void main() {
 
                 vec2 ms = mapStove(relRot);
                 if (abs(ms.x) < 0.02) {
-                    n_shaded = getStoveDetailNormal(relRot, nLocal);
-                    baseColor = shadeStove(ms.y, relRot, nLocal);
+                    vec3 nLocalShaded = getStoveDetailNormal(relRot, nLocal);
+                    n_shaded = normalize(vec3(
+                        cs * nLocalShaded.x + sn * nLocalShaded.z,
+                        nLocalShaded.y,
+                        -sn * nLocalShaded.x + cs * nLocalShaded.z
+                    ));
+                    baseColor = shadeStove(ms.y, relRot, nLocalShaded);
                     handled = true;
                 }
             }
